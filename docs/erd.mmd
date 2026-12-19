@@ -1,0 +1,68 @@
+erDiagram
+    COMPANIES ||--o{ DEPARTMENTS : has
+    DEPARTMENTS ||--o{ USERS : contains
+    DEPARTMENTS ||--o{ TASKS : manages
+
+    USERS ||--o{ TASKS : creates
+    USERS ||--o{ TASKS : assigned_to
+    USERS ||--o{ TASK_COMMENTS : writes
+    USERS ||--o{ TASK_ACTIVITIES : performs
+
+    TASKS ||--o{ TASK_COMMENTS : has
+    TASKS ||--o{ TASK_ACTIVITIES : tracks
+
+    COMPANIES {
+        bigint id PK
+        string name
+        string address
+        string phone
+        string email
+    }
+
+    DEPARTMENTS {
+        bigint id PK
+        bigint company_id FK
+        string name
+        string description
+    }
+
+    USERS {
+        bigint id PK
+        bigint department_id FK
+        string name
+        string email
+        string role
+        string phone
+        boolean is_active
+    }
+
+    TASKS {
+        bigint id PK
+        bigint user_id FK
+        bigint created_by FK
+        bigint assigned_to FK
+        bigint department_id FK
+        string title
+        text description
+        string status
+        string priority
+        date due_date
+        timestamp completed_at
+        timestamp deleted_at
+    }
+
+    TASK_COMMENTS {
+        bigint id PK
+        bigint task_id FK
+        bigint user_id FK
+        text body
+    }
+
+    TASK_ACTIVITIES {
+        bigint id PK
+        bigint task_id FK
+        bigint user_id FK
+        string action
+        text old_value
+        text new_value
+    }
